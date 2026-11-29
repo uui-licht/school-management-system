@@ -1,0 +1,32 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Default theme (overridden per school by src/lib/theme.js). Values are "R G B". */
+:root { --c-brand: 31 79 214; --c-brand-light: 58 102 232; --c-brand-dark: 23 61 168; --c-accent: 242 176 30; --c-navy: 11 27 63; }
+
+html, body, #root { height: 100%; }
+body { @apply bg-page text-slate-800 antialiased dark:bg-slate-950 dark:text-slate-100; }
+
+@layer components {
+  .card { @apply rounded-xl border border-line bg-white shadow-card dark:border-slate-800 dark:bg-slate-900; }
+  .card-title { @apply text-sm font-bold text-slate-800 dark:text-slate-100; }
+  .muted { @apply text-slate-500 dark:text-slate-400; }
+}
+
+/* Printing: only .print-area is printed (receipts, challans, ledgers). */
+@media print {
+  @page { size: A4; margin: 10mm; }
+  html, body, #root { height: auto !important; overflow: visible !important; background: #fff !important; }
+  body * { visibility: hidden; }
+  .print-area, .print-area * { visibility: visible; color: #000 !important; }
+  .print-area { position: absolute; left: 0; top: 0; width: 100%; }
+  .print-area .no-print { display: none !important; }
+  .page-break { break-after: page; }
+  .avoid-break { break-inside: avoid; }
+  main { overflow: visible !important; }
+}
+
+/* thin scrollbar for the sidebar */
+.scroll-thin::-webkit-scrollbar { width: 6px; }
+.scroll-thin::-webkit-scrollbar-thumb { background: rgba(255,255,255,.25); border-radius: 3px; }

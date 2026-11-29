@@ -1,0 +1,6 @@
+node_modules
+.env
+.env.admin-password
+data/
+uploads/
+private/
